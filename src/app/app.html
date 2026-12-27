@@ -1,0 +1,21 @@
+<header>
+  <nav aria-label="Main">
+    <a routerLink="/">Home</a>
+    <a routerLink="/profile">Profile (login required)</a>
+  </nav>
+  @if (auth.isLoggedIn()) {
+    <button type="button" (click)="auth.logout()">Log out</button>
+  } @else {
+    <button type="button" (click)="auth.login()">Log in</button>
+  }
+</header>
+
+<main>
+  @if (auth.failed()) {
+    <p role="alert">
+      Login did not work: it was cancelled, or the login server is unreachable. Click Log in to try
+      again.
+    </p>
+  }
+  <router-outlet />
+</main>
